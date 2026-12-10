@@ -1,16 +1,266 @@
-/* Здесь вы напишете основную часть стилей страницы.
-
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-
-*/
-
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  padding-block: 100px;
+  color: var(--accent-color);
+  font-family: var(--main-font);
+  font-size: 18px;
+  font-variation-settings: "wght" var(--text-weight);
+  background-color: var(--surface-color);
+  background-image: var(--page-background);
+  background-attachment: fixed;
+}
+
+.content {
+  inline-size: min(100%, var(--content-width));
+  margin-inline: auto;
+}
+
+.header {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  margin-block-end: 100px;
+  outline: 2px solid currentColor;
+  padding: clamp(122px, 9.1vw, 130px) 12px clamp(119px, 8.88vw, 127px);
+  font-family: var(--accent-font);
+  text-align: center;
+  text-transform: uppercase;
+  background-color: var(--surface-color);
+}
+
+.header__logo {
+  font-size: clamp(42px, 5.45vw + 26px, 65px);
+  line-height: 1;
+}
+
+.header__title {
+  font-size: clamp(13px, 1.15vw + 9px, 23px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.main {
+  display: grid;
+  gap: 50px;
+}
+
+.card {
+  border: 2px solid currentColor;
+  background-color: var(--surface-color);
+}
+
+.card__title {
+  padding: 5px 10px;
+  font-size: 18px;
+  font-variation-settings: "wght" var(--heading-weight);
+  line-height: 1.22;
+}
+
+.card__media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-block: 2px solid currentColor;
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.card__label {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  color: var(--accent-color);
+  font-family: var(--accent-font);
+  font-size: 14px;
+  opacity: 0.5;
+  mix-blend-mode: hard-light;
+  text-shadow:
+    -1px 0 var(--label-stroke-color),
+    1px 0 var(--label-stroke-color),
+    0 -1px var(--label-stroke-color),
+    0 1px var(--label-stroke-color);
+}
+
+@supports (-webkit-text-stroke: 1px #fff) {
+  .card__label {
+    -webkit-text-stroke: 1px var(--label-stroke-color);
+    text-shadow: none;
+  }
+}
+
+.card__image_blank {
+  filter: grayscale(0.65) contrast(0.94);
+}
+.card__image_doubt {
+  filter: saturate(4) brightness(1.13);
+}
+.card__image_detail {
+  filter: hue-rotate(25deg) saturate(1.25);
+}
+.card__image_team {
+  filter: invert(0.82) contrast(0.75);
+}
+.card__image_route {
+  filter: sepia(0.9);
+}
+.card__image_pause {
+  filter: blur(20px) saturate(1.15);
+}
+.card__image_present {
+  filter: hue-rotate(115deg) saturate(0.65) contrast(0.72) blur(2px);
+}
+
+.card__content {
+  display: grid;
+  gap: 25px;
+  padding: 25px;
+  line-height: 1.17;
+}
+
+.card__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-block-size: 38px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  border: 2px solid var(--accent-color);
+  padding: 8px 16px;
+  font-family: var(--accent-font);
+  font-size: 14px;
+  line-height: 0.9;
+  background-color: var(--surface-color);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-color: var(--accent-color);
+  content: "";
+  transform: translateX(-100%);
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: translateX(0);
+}
+
+.button:focus,
+.card__icon-button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  box-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.button__text,
+.button__icon {
+  color: var(--surface-color);
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  inline-size: 130px;
+}
+
+.card__icon-button {
+  display: grid;
+  inline-size: 39px;
+  block-size: 38px;
+  place-items: center;
+  border: 2px solid transparent;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--accent-color);
+}
+
+.save-button {
+  justify-self: center;
+  padding: 15px 19px;
+  text-align: center;
+}
+
+.button__icon {
+  inline-size: 21px;
+  block-size: 21px;
+  flex: none;
+}
+
+.dialog {
+  inline-size: min(357px, calc(100% - 32px));
+  max-block-size: calc(100dvb - 32px);
+  border: 2px solid var(--accent-color);
+  padding: 30px;
+  color: var(--accent-color);
+  font-family: var(--accent-font);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  background-color: var(--surface-color);
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 75%);
+}
+
+.dialog__form {
+  display: grid;
+  grid-template-columns: 39px 1fr;
+  align-items: center;
+  gap: 30px 20px;
+}
+
+.dialog__icon {
+  inline-size: 39px;
+  block-size: 39px;
+}
+
+.dialog__button {
+  grid-column: 1 / -1;
+  text-transform: uppercase;
+}
+
+@media (width <= 450px) {
+  .card__label {
+    inset-inline-end: 13px;
+  }
+
+  .save-button {
+    flex-direction: column;
+  }
+
+  .button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .dialog {
+    padding-inline: 25px;
+  }
 }
